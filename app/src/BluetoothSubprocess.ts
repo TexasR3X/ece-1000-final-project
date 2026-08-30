@@ -21,14 +21,14 @@ export class BluetoothSubprocess {
             cwd: pathToPythonProjectRoot
         });
 
-        // Add the process to the array of all subprocesses
-        allSubprocesses.push(pythonSubprocess);
-
-        // Subscribe to the "error" event on the subprocess
-        pythonSubprocess.on("error", error => console.error("MAIN (ERROR):", error));
-
         // Store a reference to this process
         this.subprocess = pythonSubprocess;
+
+        // Add the subprocess to the array of all subprocesses
+        allSubprocesses.push(this.subprocess);
+
+        // Subscribe to the "error" event on the subprocess
+        this.subprocess.on("error", error => console.error("MAIN (ERROR):", error));        
     }
 
     public sendStdin(messageType: string, messageData: string = "") {
