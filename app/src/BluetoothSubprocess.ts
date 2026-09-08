@@ -4,8 +4,8 @@ import getPath from "./getPath.js";
 export const allSubprocesses: ChildProcessWithoutNullStreams[] = [];
 
 interface StdioMessageObject {
-    message_type: string;
-    message_data: string;
+    messageType: string;
+    messageData: string;
 }
 
 export class BluetoothSubprocess {
@@ -34,8 +34,8 @@ export class BluetoothSubprocess {
     public sendStdin(messageType: string, messageData: string = "") {
         // Create the stdin object to send to the bluetooth subprocess
         const stdinObject: StdioMessageObject = {
-            message_type: messageType,
-            message_data: messageData
+            messageType: messageType,
+            messageData: messageData
         };
 
         // Send the message to the subprocess's stdin

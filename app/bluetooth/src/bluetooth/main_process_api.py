@@ -2,11 +2,9 @@ from datetime import datetime
 import json
 
 def send_stdout_message(message_type: str, message_data: str | None = None):
-    # TODO: Update "message_type" and "message_data" to be in camel case
-
     json_message = {
-        "message_type": message_type,
-        "message_data": message_data
+        "messageType": message_type,
+        "messageData": message_data
     }
 
     json_message_str = json.dumps(json_message)

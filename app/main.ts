@@ -34,7 +34,7 @@ app.whenReady().then(() => {
 
             console.log("MAIN: stdioResponse:", stdioResponse);
 
-            if (stdioResponse.message_type === "bluetooth-main--connected-to-car") {
+            if (stdioResponse.messageType === "bluetooth-main--connected-to-car") {
                 ipcMain.handle("frontend-main--change-drive-state", async (_, newDriveState: string) => {
                     console.log("MAIN: newDriveState:", newDriveState);
 
@@ -42,7 +42,7 @@ app.whenReady().then(() => {
                 });
             }
             else {
-                throw new Error(stdioResponse.message_type);
+                throw new Error(stdioResponse.messageType);
             }
 
             // Return an error message of null
