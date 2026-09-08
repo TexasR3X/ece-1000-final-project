@@ -45,47 +45,35 @@ export class BluetoothSubprocess {
     public waitForStdout(): Promise<StdioMessageObject> {
         return new Promise((resolve, reject) => {
             try {
-                // Declare a variable to hold the stdout from the subprocess
-                let stdout = "";
+                // Declare a variable to hold the stdout chunks from the subprocess
+                let stdoutChunk = "";
 
                 // Declare event handler for the stdout
-                const handleStdout = (stdoutChunk: string) => {
+                const handleStdout = (stdoutChunkBuffer: Buffer) => {
                     try {
-                        // Attach the data from the stdout, turn it to the string, and store it in `stdoutChunck`
-                        stdout += stdoutChunk.toString();
+                        // Attach the data from the stdout, turn it to the string, and store it in `stdoutChunk`
+                        stdoutChunk += stdoutChunkBuffer.toString();
 
-                        // Split stdout into different lines
-                        const linesOfStdout = stdout.split("\n");
+                        // Get the stdout from the first part of the chunk (the part before the first "\n"). Remove the rest of the stdout.
+                        const stdout = stdoutChunk.split("\n")[0] ?? stdoutChunk;
 
-                        // Remove the last line from `linesOfStdout` and save it in `stdout`
-                        stdout = linesOfStdout.pop() ?? "";
+                        // Parse the stdout
+                        const stdoutObject: StdioMessageObject = JSON.parse(stdout);
 
-                        // Print each line from Python's stdout
-                        for (const jsonLine of linesOfStdout) {
-                            if (jsonLine.trim()) {
-                                // Parse the line of stdout
-                                const stdoutObject: StdioMessageObject = JSON.parse(jsonLine);
+                        // Stop listening for stdout
+                        this.subprocess.stdout.removeListener("data", handleStdout);
 
-                                if (stdoutObject.message_type == "bluetooth-main--log") {
-                                    // Log the message from the subprocess, and keep listening for stdout
-                                    console.log("BLUETOOTH:", stdoutObject.message_data);
-                                }
-                                else {
-                                    // Stop listening for stdout, and return the message object
-                                    this.subprocess.stdout.removeListener("data", handleStdout);
-                                    resolve(stdoutObject);
-                                }
-                            }
-                        }
+                        // Resolve the promise, and return the message object
+                        resolve(stdoutObject);
                     }
                     catch (error) {
-                        // Stop listening to this event
+                        // Stop listening for stdout
                         this.subprocess.stdout.removeListener("data", handleStdout);
 
                         // If an error occures, reject the promise and throw an error in the code where this function is called
                         reject(error);
                     }
-                }
+                };
 
                 // Listen for and handle the stdout
                 this.subprocess.stdout.on("data", handleStdout);
