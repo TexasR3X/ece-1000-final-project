@@ -2,12 +2,18 @@ from datetime import datetime
 import json
 
 def send_stdout_message(message_type: str, message_data: str | None = None):
+    # TODO: Update "message_type" and "message_data" to be in camel case
+
     json_message = {
         "message_type": message_type,
         "message_data": message_data
     }
 
-    print(json.dumps(json_message), flush=True)
+    json_message_str = json.dumps(json_message)
+
+    print(json_message_str, flush=True)
+
+    log_message("[STDOUT]: " + json_message_str)
 
 def log_message(message: str):
     # Log the message to a log file
@@ -15,19 +21,3 @@ def log_message(message: str):
         time = datetime.now().strftime("%H:%M:%S")
 
         file.write(f"\n[{time}]\n{message}\n")
-
-    # Send the message to the main process
-    send_stdout_message("bluetooth-main--log", message)
-
-# def parse_stdin(stdin: str) -> dict:
-#     return json.loads(stdin)
-
-
-
-
-
-# def parse_stdin(line):
-#     command = json.loads(line)
-
-#     if command == "log":
-#         pass
