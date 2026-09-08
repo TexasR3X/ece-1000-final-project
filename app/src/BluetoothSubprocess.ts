@@ -32,13 +32,13 @@ export class BluetoothSubprocess {
     }
 
     public sendStdin(messageType: string, messageData: string = "") {
-        // Create the stdout object to send to the bluetooth subprocess
+        // Create the stdin object to send to the bluetooth subprocess
         const stdinObject: StdioMessageObject = {
             message_type: messageType,
             message_data: messageData
         };
 
-        // Send the message to the stdin
+        // Send the message to the subprocess's stdin
         this.subprocess.stdin.write(JSON.stringify(stdinObject));
     }
 
