@@ -23,12 +23,15 @@ function createWindow() {
 
 // Create a new window when the app opens
 app.whenReady().then(() => {
+    // Create the bluetooth subprocess
+    const bluetoothSubprocess = new BluetoothSubprocess();
+
     ipcMain.handle("frontend-main--log", (_, ...args: any[]) => console.log("FRONTEND:", ...args));
 
     ipcMain.handle("frontend-main--connect-to-car", async () => {
         try {
-            // Create the bluetooth subprocess
-            const bluetoothSubprocess = new BluetoothSubprocess();
+            // // Create the bluetooth subprocess
+            // const bluetoothSubprocess = new BluetoothSubprocess();
 
             const stdioResponse = await bluetoothSubprocess.connectToCar();
 

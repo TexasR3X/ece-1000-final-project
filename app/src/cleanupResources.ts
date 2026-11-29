@@ -1,7 +1,11 @@
 import { allSubprocesses } from "./BluetoothSubprocess.js";
 
 function cleanupResources() {
-    allSubprocesses.forEach(subprocess => subprocess.kill("SIGTERM"));
+    allSubprocesses.forEach(subprocess => {
+        console.log("KILLING PYTHON PROCESS");
+
+        subprocess.kill("SIGTERM");
+    });
 }
 
 export function subscribeMainProcessToCleanupEvents() {

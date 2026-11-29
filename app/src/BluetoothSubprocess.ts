@@ -5,7 +5,7 @@ export const allSubprocesses: ChildProcessWithoutNullStreams[] = [];
 
 interface StdioMessageObject {
     messageType: string;
-    messageData: string;
+    messageData: string | null;
 }
 
 export class BluetoothSubprocess {
@@ -31,26 +31,34 @@ export class BluetoothSubprocess {
         this.subprocess.on("error", error => console.error("MAIN (ERROR):", error));        
     }
 
-    public sendStdin(messageType: string, messageData: string = "") {
+    public sendStdin(messageType: string, messageData: string | null = null) {
         // Create the stdin object to send to the bluetooth subprocess
         const stdinObject: StdioMessageObject = {
             messageType: messageType,
             messageData: messageData
         };
 
+        console.log("[] TEST");
+
         // Send the message to the subprocess's stdin
-        this.subprocess.stdin.write(JSON.stringify(stdinObject));
+        this.subprocess.stdin.write(JSON.stringify(stdinObject) + "\n");
+
+        console.log("[][] TEST");
     }
 
     public waitForStdout(): Promise<StdioMessageObject> {
         return new Promise((resolve, reject) => {
             try {
+                console.log("[][][] TEST");
+
                 // Declare a variable to hold the stdout chunks from the subprocess
                 let stdoutChunk = "";
 
                 // Declare event handler for the stdout
                 const handleStdout = (stdoutChunkBuffer: Buffer) => {
                     try {
+                        console.log("[][][][] TEST");
+
                         // Attach the data from the stdout, turn it to the string, and store it in `stdoutChunk`
                         stdoutChunk += stdoutChunkBuffer.toString();
 
